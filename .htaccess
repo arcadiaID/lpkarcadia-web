@@ -1,0 +1,22 @@
+# lpkarcadia.com — selalu pakai https dan tanpa "www"
+RewriteEngine On
+RewriteCond %{HTTPS} !=on [OR]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteCond %{HTTP_HOST} !^localhost [NC]
+RewriteRule ^ https://lpkarcadia.com%{REQUEST_URI} [L,R=301]
+
+# Jangan tampilkan isi folder
+Options -Indexes
+
+# Sembunyikan file Git & panduan
+RedirectMatch 404 /\.git
+RedirectMatch 404 /PANDUAN-PASANG\.md$
+
+# Simpan gambar, CSS, JS di HP pengunjung supaya cepat
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/webp "access plus 30 days"
+  ExpiresByType image/png "access plus 30 days"
+  ExpiresByType text/css "access plus 7 days"
+  ExpiresByType application/javascript "access plus 7 days"
+</IfModule>
