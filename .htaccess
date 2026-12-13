@@ -1,8 +1,9 @@
 # lpkarcadia.com — selalu pakai https dan tanpa "www"
+# (hanya untuk lpkarcadia.com sendiri; subdomain seperti daftar.lpkarcadia.com tidak ikut diatur)
 RewriteEngine On
+RewriteCond %{HTTP_HOST} ^(www\.)?lpkarcadia\.com$ [NC]
 RewriteCond %{HTTPS} !=on [OR]
 RewriteCond %{HTTP_HOST} ^www\. [NC]
-RewriteCond %{HTTP_HOST} !^localhost [NC]
 RewriteRule ^ https://lpkarcadia.com%{REQUEST_URI} [L,R=301]
 
 # Jangan tampilkan isi folder
