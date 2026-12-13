@@ -2,6 +2,7 @@
 # (hanya untuk lpkarcadia.com sendiri; subdomain seperti daftar.lpkarcadia.com tidak ikut diatur)
 RewriteEngine On
 RewriteCond %{HTTP_HOST} ^(www\.)?lpkarcadia\.com$ [NC]
+RewriteCond %{REQUEST_URI} !^/\.well-known/
 RewriteCond %{HTTPS} !=on [OR]
 RewriteCond %{HTTP_HOST} ^www\. [NC]
 RewriteRule ^ https://lpkarcadia.com%{REQUEST_URI} [L,R=301]
