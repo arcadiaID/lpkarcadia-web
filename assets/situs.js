@@ -56,14 +56,14 @@
     var b = akar.getAttribute('data-bahasa');
     if (ol && !PENDAFTARAN_DIBUKA) {
       ol.innerHTML = '<li class="segera">' + (b === 'ja'
-        ? '<b>オンライン登録は2027年に始まります。</b>テストの日程はその時にここに表示されます。今はWhatsAppで申し込みができます。'
+        ? '<b>オンライン申し込みは2027年に始まります。</b>テストの日程はその時にここに表示されます。今はWhatsAppで申し込みができます。'
         : '<b>Pendaftaran online dibuka tahun 2027.</b> Jadwal tes akan tampil di sini. Untuk sementara, pendaftaran dilayani lewat WhatsApp.') + '</li>';
       return;
     }
     if (!ol || dataJadwal === null) return;
     if (!dataJadwal.length) {
       ol.innerHTML = '<li class="jadwal kosong">' + (b === 'ja'
-        ? '次のテスト日程はもうすぐ発表します。今登録しておくと、日程が出た時に選べます。'
+        ? '次のテスト日程はもうすぐ発表します。今申し込んでおくと、日程が出た時に選べます。'
         : 'Jadwal tes berikutnya segera dibuka. Daftar sekarang, lalu pilih jadwal begitu tersedia.') + '</li>';
       return;
     }
@@ -71,7 +71,7 @@
       var d = wib(j.mulai), jam = dua(d.getHours()) + '.' + dua(d.getMinutes());
       var hari = HARI[b][d.getDay()];
       var baris1 = b === 'ja' ? (d.getMonth() + 1) + '月' + d.getDate() + '日（' + hari.charAt(0) + '）' : hari;
-      var baris2 = b === 'ja' ? jam + ' 開始（WIB）' : 'Pukul ' + jam + ' WIB';
+      var baris2 = b === 'ja' ? jam.replace('.', ':') + ' 開始（WIB・インドネシア西部時間）' : 'Pukul ' + jam + ' WIB';
       return '<li class="jadwal"><div class="jadwal-tgl"><b>' + d.getDate() + '</b><small>' + BLN[b][d.getMonth()] + '</small></div>' +
         '<div class="jadwal-info"><b>' + baris1 + '</b><small>' + baris2 + '</small><br><span class="hitung" data-mulai="' + j.mulai + '">' + sisaWaktu(j.mulai, b) + '</span></div></li>';
     }).join('');
